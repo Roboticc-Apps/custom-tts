@@ -170,3 +170,6 @@ depot/*
 coqui_recipes/*
 local_scripts/*
 coqui_demos/*
+
+venv_tts/
+.claude

@@ -1,0 +1,26 @@
+# Core TTS dependencies (should already be installed with TTS)
+torch>=2.0.0
+torchaudio>=2.0.0
+numpy>=1.22.0
+scipy>=1.10.0
+
+# For ONNX export and inference
+onnx>=1.14.0
+onnxruntime>=1.15.0
+
+# For model quantization
+neural-compressor>=2.3.0
+
+# For audio playback
+sounddevice>=0.4.6
+
+# Training framework
+trainer>=0.0.32
+
+# Text processing (included with TTS)
+# phonemizer
+# gruut[de,es,fr]
+
+# Optional: For better CPU performance
+# intel-extension-for-pytorch  # Intel CPUs only
+# openvino-dev  # Intel OpenVINO toolkit
