@@ -173,3 +173,6 @@ coqui_demos/*
 
 venv_tts/
 .claude
+
+*.pth
+*.wav
