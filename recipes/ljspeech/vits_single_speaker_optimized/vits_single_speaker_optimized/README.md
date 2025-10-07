@@ -154,23 +154,51 @@ python recipes/ljspeech/vits_single_speaker_optimized/inference_streaming.py \
 ### Quick Demo
 
 ```bash
-python recipes/ljspeech/vits_single_speaker_optimized/demo.py \
+# Navigate to the recipe directory
+cd recipes/ljspeech/vits_single_speaker_optimized/vits_single_speaker_optimized
+
+# Run the working demo (recommended)
+python working_demo.py
+
+# Or use the simple demo with custom text
+python demo.py \
     --checkpoint best_model.pth \
     --text "Hello, this is a quick test!"
 ```
+
+**Tested Results (October 2025 - Trained Model):**
+
+The trained model from `vits_ljspeech_single_speaker_optimized-October-03-2025_04+19AM-5b590819` achieved:
+- **Training Steps:** 104,468
+- **Training Epochs:** 195
+- **Audio Quality:** Natural, clear speech
+- **Real-Time Factor:** 0.22-0.24x (PyTorch CPU, faster than real-time!)
+- **Generation Time:** ~0.9-1.0s for 3.5-4.5s of audio
+
+Example outputs:
+- Sample 1: "The model was trained on the L J Speech dataset." → 3.72s audio in 0.91s (RTF: 0.24x)
+- Sample 2: "It can generate natural sounding speech from text input." → 4.52s audio in 1.00s (RTF: 0.22x)
 
 ## 📂 File Structure
 
 ```
 vits_single_speaker_optimized/
 ├── README.md                    # This file
+├── IMPLEMENTATION_SUMMARY.md    # Technical implementation details
+├── DATASET_OPTIONS.md           # Dataset configuration guide
 ├── config_small.json            # Optimized model configuration
 ├── train_vits_optimized.py      # Training script
 ├── export_onnx.py               # ONNX export script
 ├── quantize_model.py            # INT8 quantization script
 ├── inference_streaming.py       # Streaming inference engine
 ├── demo.py                      # Simple demo script
-└── [training outputs]           # Checkpoints, logs, etc.
+├── working_demo.py              # Tested working demo (recommended)
+├── direct_inference.py          # Direct model inference examples
+├── test_*.py                    # Various test scripts
+└── vits_ljspeech_single_speaker_optimized-[date]/  # Training outputs
+    ├── best_model.pth           # Trained model checkpoint
+    ├── config.json              # Training configuration
+    └── train_vits_optimized.py  # Training script copy
 ```
 
 ## 🔧 Configuration Details

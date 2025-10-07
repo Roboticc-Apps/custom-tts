@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp", "--api-key", "ctx7sk-53d5d473-f9c5-4f90-8c61-e7c9c57f8295"]
+    }
+  }
+}
